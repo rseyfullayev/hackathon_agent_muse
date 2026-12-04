@@ -1,0 +1,24 @@
+{
+  "name": "hackathon-agent",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "smoke:ai": "npm run build && node --env-file=.env dist/scripts/smoke-ai.js",
+    "ai": "npm run build --silent && node dist/scripts/ai.js module",
+    "ai:openai": "npm run build --silent && node dist/scripts/ai.js openai",
+    "ai:codex": "./muse"
+  },
+  "dependencies": {
+    "openai": "^6",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "~5.9.0"
+  }
+}
